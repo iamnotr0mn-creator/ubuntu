@@ -1,39 +1,15 @@
 {
-  "name": "High-Performance Ubuntu",
+  "name": "Fast Ubuntu Desktop",
   "image": "https://microsoft.com",
   "hostRequirements": {
     "cpus": 4,
-    "memory": "16gb",
-    "storage": "32gb"
+    "memory": "16gb"
   },
-  "runArgs": [
-    "--shm-size=2gb"
-  ],
-  "mounts": [
-    "source=codespace-cache,target=/home/vscode/.cache,type=volume"
-  ],
-  "customizations": {
-    "vscode": {
-      "settings": {
-        "files.watcherExclude": {
-          "**/.git/objects/**": true,
-          "**/.git/subtree-cache/**": true,
-          "**/node_modules/**": true,
-          "**/.venv/**": true,
-          "**/dist/**": true,
-          "**/build/**": true
-        },
-        "search.exclude": {
-          "**/node_modules": true,
-          "**/.venv": true,
-          "**/dist": true,
-          "**/build": true
-        },
-        "typescript.tsserver.maxTsServerMemory": 4096,
-        "git.autorefresh": false,
-        "extensions.autoUpdate": false
-      }
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "version": "latest",
+      "password": "noVNC"
     }
   },
-  "postCreateCommand": "sudo apt-get update && sudo apt-get clean && sudo rm -rf /var/lib/apt/lists/*"
+  "forwardPorts": [6080]
 }
